@@ -1,5 +1,5 @@
 // All requests to the Python API go through here.
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/+$/, "");
+export const API_BASE = ("https://campus-meal-demand.onrender.com" || "http://localhost:8000").replace(/\/+$/, "");
 
 // Empty or missing = show the "coming soon" card. No URL is hardcoded.
 export const EXTERNAL_ANALYSIS_URL = (import.meta.env.VITE_EXTERNAL_ANALYSIS_URL || "").trim();
