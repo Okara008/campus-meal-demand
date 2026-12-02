@@ -10,6 +10,8 @@ import os
 from functools import lru_cache
 from typing import Literal
 
+from datetime import datetime
+
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +19,8 @@ from fastapi.responses import FileResponse, Response
 
 import analysis
 import cleaning
+import prediction
+from cleaning import DAY_ORDER
 
 app = FastAPI(title="Campus Meal Demand API", version="1.0.0")
 
@@ -121,3 +125,22 @@ def get_bar():
 @app.get("/api/visualizations/line")
 def get_line():
     return analysis.line_data(_data()[1])
+
+
+@app.get("/api/predict")
+def get_predict(
+    students: int = Query(..., ge=1, le=2000, description="Expected number of students"),
+    day: str = Query(..., description="Day of the week, e.g. Monday"),
+    date: str = Query(..., description="Date in YYYY-MM-DD format"),
+):
+    day = day.strip().capitalize()
+    if day not in DAY_ORDER:
+        raise HTTPException(400, "Choose a day of the week from the list.")
+    try:
+        parsed = datetime.strptime(date.strip(), "%Y-%m-%d").date()
+    except ValueError:
+        raise HTTPException(400, "Enter a valid date.")
+    if parsed.strftime("%A") != day:
+        raise HTTPException(400, f"{parsed.isoformat()} is a {parsed.strftime('%A')}, not a {day}. "
+                                 "Please check the date or the day.")
+    return prediction.predict_demand(_data()[1], students, day, parsed.isoformat())

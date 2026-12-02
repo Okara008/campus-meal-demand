@@ -38,7 +38,7 @@ Open http://localhost:5173.
 ## API routes
 `GET /api/health` · `/api/overview` · `/api/dataset` (`version`, `page`, `page_size`, `search`) ·
 `/api/dataset/quality` · `/api/dataset/download` · `/api/analysis/numpy` · `/api/analysis/pandas` ·
-`/api/visualizations/bar` · `/api/visualizations/line`
+`/api/visualizations/bar` · `/api/visualizations/line` · `/api/predict?students=800&day=Monday&date=2026-01-05`
 
 ## Environment variables
 | Where | Name | Purpose |
@@ -69,3 +69,9 @@ Set `VITE_API_BASE_URL` to the Render address. `vercel.json` / `netlify.toml` ha
   are set to missing, pending a check against the original vendor record; this is listed on the Dataset page.
 - Daily totals and the correlation only use days where all values were recorded. Line graphs fill missing food counts
   with that food's weekday median (on a separate copy) so every day shows.
+
+## Meal Demand Prediction page
+The form asks for the expected number of students, the day and the date. The backend estimates each food's
+demand from past records: for that weekday, the median portions bought per student, multiplied by the students
+expected. It is a planning estimate from historical data, not a trained machine-learning model. The notebook
+is unchanged; the method is in `backend/prediction.py`.

@@ -6,6 +6,7 @@ const links = [
   { to: "/dataset", label: "Dataset" },
   { to: "/analysis", label: "Data Analysis" },
   { to: "/visualizations", label: "Visualizations" },
+  { to: "/predict", label: "Predict Demand" },
   { to: "/about", label: "About" },
 ];
 
